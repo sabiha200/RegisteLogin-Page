@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { signuplogin } from "../assets/Services/api";
 import { toast, ToastContainer } from "react-toastify";
+import Cookies from "js-cookie";
 
 const LogIn = () => {
   const [name, setName] = useState("");
@@ -13,7 +14,16 @@ const LogIn = () => {
         password: password,
       });
       console.log(res.data);
-      console.log(res.data.accessToken)
+      const {accessToken} = res.data.accessToken;
+      const {refreshToken} = res.data.refreshToken;
+      console.log(res.data.refreshToken)
+       
+      localStorage.setItem("accessToken", accessToken);
+      localStorage.setItem("refreshToken", refreshToken);
+
+      Cookies.set("accessToken", accessToken);
+      Cookies.set("refreshToken", refreshToken);
+
       toast.success(res.message);
     } catch (error) {
       console.error("Error response:", error.response?.data.message);
